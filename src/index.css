@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+  --color-beige: #FCF9F6;
+  --color-pink-soft: #FDE8E9;
+  --color-pink-deep: #E8B4B8;
+  --color-gold: #D4AF37;
+  --color-white: #FFFFFF;
+  --text-dark: #2C2424;
+  --text-muted: #6B5B5B;
+  
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(132, 115, 115, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--color-beige);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, .serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+/* Custom Scrollbar for elegance */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-beige);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-pink-deep);
+  border-radius: 10px;
+}
+
+/* Floating Hearts Background (persistent) */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.heart-particle {
+  position: absolute;
+  bottom: -50px;
+  background-color: var(--color-pink-deep);
+  width: 15px;
+  height: 15px;
+  transform: rotate(45deg);
+  animation: floatUp linear infinite;
+  opacity: 0.6;
+}
+
+.heart-particle::before,
+.heart-particle::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: var(--color-pink-deep);
+  border-radius: 50%;
+}
+
+.heart-particle::before {
+  top: -7.5px;
+  left: 0;
+}
+
+.heart-particle::after {
+  top: 0;
+  left: -7.5px;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(45deg) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(405deg) scale(1.2);
+    opacity: 0;
+  }
+}
